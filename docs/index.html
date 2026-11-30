@@ -4,12 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discrimination on Airbnb</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 4rem auto; padding: 0 16px; line-height: 1.5; color: #222; background: #fff; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Discrimination on Airbnb</h1>
-  <p>Website under construction.</p>
+
+<header class="band">
+  <div class="band-inner">
+    <p class="eyebrow">Replication · Edelman, Luca &amp; Svirsky (2017)</p>
+    <h1>Same guest, different name</h1>
+    <p class="lede">Do Airbnb hosts say yes less often when a guest's name sounds African American?</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Summary box ===== -->
+  <section class="card" aria-labelledby="summary-title">
+    <h2 id="summary-title">The question</h2>
+    <p>On Airbnb, hosts see a guest's name before deciding whether to accept them. Does a name that sounds African American make it less likely that the host says yes?</p>
+
+    <h2>What the researchers did</h2>
+    <p>In July 2015, the economists Benjamin Edelman, Michael Luca and Dan Svirsky sent about 6,400 booking requests to hosts in Baltimore, Dallas, Los Angeles, St. Louis and Washington, DC. The guest accounts were identical except for the name: half sounded typically white, half typically African American. Because the name was assigned at random, any difference in the hosts' answers comes from the name.</p>
+
+    <h2>What they found</h2>
+    <div class="result">
+      <div class="stat white">
+        <div class="num">49<small> / 100</small></div>
+        <div class="label">requests accepted, white-sounding names</div>
+        <div class="bar"><span style="width:49%"></span></div>
+      </div>
+      <div class="stat black">
+        <div class="num">41<small> / 100</small></div>
+        <div class="label">requests accepted, African American–sounding names</div>
+        <div class="bar"><span style="width:41%"></span></div>
+      </div>
+    </div>
+
+    <h2>Main takeaways</h2>
+    <ul class="takeaways">
+      <li>Guests with African American–sounding names are about 16% less likely to be accepted.</li>
+      <li>The gap shows up almost everywhere: male and female hosts, Black and white hosts, cheap and expensive listings, shared rooms and whole homes.</li>
+      <li>It is concentrated among hosts who have never had an African American guest before.</li>
+      <li>Saying no costs hosts money: roughly $65–100 in lost revenue per rejected guest.</li>
+    </ul>
+
+    <p class="source">Edelman, B., Luca, M. &amp; Svirsky, D. (2017). “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” <em>American Economic Journal: Applied Economics</em> 9(2): 1–22. <a href="https://doi.org/10.1257/app.20160213">doi.org/10.1257/app.20160213</a>. Acceptance rates from our replication of the authors' data (6,235 requests), matching Table 2 of the paper.</p>
+  </section>
+
+</main>
 </body>
 </html>
