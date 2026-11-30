@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -93,11 +93,15 @@
             <output id="fill-out">60%</output>
           </label>
           <input type="range" id="fill" min="0" max="100" step="1" value="60">
+          <span class="hint">Share of rejected listings that someone else booked.</span>
+        </div>
+
+        <div class="preset-row">
           <span class="hint">Or pick one of the two estimates from the data:</span>
-          <span class="presets" role="group" aria-label="Estimates from the data">
+          <div class="presets" role="group" aria-label="Estimates from the data">
             <button type="button" data-fill="60" class="active">60% · ignore listings that left Airbnb</button>
             <button type="button" data-fill="38">38% · count them as empty</button>
-          </span>
+          </div>
         </div>
       </div>
 
@@ -149,6 +153,6 @@
   </section>
 
 </main>
-<script src="calculator.js"></script>
+<script src="calculator.js?v=4"></script>
 </body>
 </html>

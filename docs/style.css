@@ -226,32 +226,56 @@ main {
 }
 .hint { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
 
+/* Slider: track and thumb styled explicitly so Safari, Chrome and Firefox match */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   width: 100%;
+  height: 20px;
+  margin: 6px 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   background: var(--line);
-  outline: none;
-  margin: 8px 0;
+  border: 0;
+  border-radius: 0;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px; height: 18px;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;            /* centre the thumb on the 4px track */
   background: var(--white-names);
   border: 2px solid var(--surface);
+  border-radius: 0;
   box-shadow: 0 0 0 1px var(--white-names);
-  cursor: pointer;
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--line);
+  border: 0;
+  border-radius: 0;
 }
 input[type="range"]::-moz-range-thumb {
-  width: 16px; height: 16px; border-radius: 0;
+  width: 14px;
+  height: 14px;
   background: var(--white-names);
   border: 2px solid var(--surface);
-  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--white-names);
 }
-input[type="range"]:focus-visible { box-shadow: 0 0 0 2px var(--white-names); }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--white-names); }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--white-names); }
 
-.presets { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.preset-row { grid-column: 1 / -1; }
+.preset-row .hint { margin: 0 0 8px; }
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .presets button {
   font: inherit;
   font-size: 0.85rem;
@@ -354,6 +378,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 2px var(--white-names); }
   .tiles { grid-template-columns: 1fr; }
   .tile + .tile { border-left: 0; border-top: 1px solid var(--band-line); }
   .controls { grid-template-columns: 1fr; gap: 24px; }
+  .presets { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
