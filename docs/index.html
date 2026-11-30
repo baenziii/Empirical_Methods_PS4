@@ -11,37 +11,53 @@
 </head>
 <body>
 
-<header class="band">
+<!-- ===== Sticky navigation ===== -->
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">Airbnb &amp; names</a>
+    <div class="links">
+      <a href="#summary">Summary</a>
+      <a href="#cost">Lost revenue</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="band" id="top">
   <div class="band-inner">
     <p class="eyebrow">Replication · Edelman, Luca &amp; Svirsky (2017)</p>
-    <h1>Same guest, different name</h1>
-    <p class="lede">Do Airbnb hosts say yes less often when a guest's name sounds African American?</p>
+    <h1>Would Lakisha get the room?</h1>
+    <p class="lede">Lakisha and Allison send the same booking request. Do Airbnb hosts say yes less often when a guest's name sounds African American?</p>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-num"><span class="w">49%</span> <span class="vs">vs.</span> <span class="b">41%</span></div>
+        <div class="tile-label">accepted: white vs. African American–sounding names</div>
+      </div>
+      <div class="tile">
+        <div class="tile-num">6,235</div>
+        <div class="tile-label">booking requests to Airbnb hosts</div>
+      </div>
+      <div class="tile">
+        <div class="tile-num">$65–100</div>
+        <div class="tile-label">revenue a host loses per rejected guest</div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
 
   <!-- ===== Summary box ===== -->
-  <section class="card" aria-labelledby="summary-title">
+  <section class="summary" id="summary" aria-labelledby="summary-title">
     <h2 id="summary-title">The question</h2>
     <p>On Airbnb, hosts see a guest's name before deciding whether to accept them. Does a name that sounds African American make it less likely that the host says yes?</p>
 
     <h2>What the researchers did</h2>
-    <p>In July 2015, the economists Benjamin Edelman, Michael Luca and Dan Svirsky sent about 6,400 booking requests to hosts in Baltimore, Dallas, Los Angeles, St. Louis and Washington, DC. The guest accounts were identical except for the name: half sounded typically white, half typically African American. Because the name was assigned at random, any difference in the hosts' answers comes from the name.</p>
+    <p>In July 2015, the economists Benjamin Edelman, Michael Luca and Dan Svirsky sent booking requests to Airbnb hosts in Baltimore, Dallas, Los Angeles, St. Louis and Washington, DC, and analysed the hosts' answers to 6,235 of them. The guest accounts were identical except for the name: half sounded typically white, half typically African American. Because the name was assigned at random, any difference in the hosts' answers comes from the name.</p>
 
     <h2>What they found</h2>
-    <div class="result">
-      <div class="stat white">
-        <div class="num">49<small> / 100</small></div>
-        <div class="label">requests accepted, white-sounding names</div>
-        <div class="bar"><span style="width:49%"></span></div>
-      </div>
-      <div class="stat black">
-        <div class="num">41<small> / 100</small></div>
-        <div class="label">requests accepted, African American–sounding names</div>
-        <div class="bar"><span style="width:41%"></span></div>
-      </div>
-    </div>
+    <p>Hosts accepted 49 out of 100 requests from guests with white-sounding names, but only 41 out of 100 from guests with African American–sounding names.</p>
 
     <h2>Main takeaways</h2>
     <ul class="takeaways">
@@ -51,9 +67,88 @@
       <li>Saying no costs hosts money: roughly $65–100 in lost revenue per rejected guest.</li>
     </ul>
 
-    <p class="source">Edelman, B., Luca, M. &amp; Svirsky, D. (2017). “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” <em>American Economic Journal: Applied Economics</em> 9(2): 1–22. <a href="https://doi.org/10.1257/app.20160213">doi.org/10.1257/app.20160213</a>. Acceptance rates from our replication of the authors' data (6,235 requests), matching Table 2 of the paper.</p>
+    <p class="source">Edelman, B., Luca, M. &amp; Svirsky, D. (2017). “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” <em>American Economic Journal: Applied Economics</em> 9(2): 1–22. <a href="https://doi.org/10.1257/app.20160213">doi.org/10.1257/app.20160213</a>. Acceptance rates from our replication with the authors' data (6,235 requests), matching Table 2 of the paper.</p>
+  </section>
+
+  <!-- ===== 02 · Cost-of-discrimination calculator ===== -->
+  <section class="section" id="cost" aria-labelledby="cost-title">
+    <p class="kicker">02 · Lost revenue</p>
+    <h2 class="section-title" id="cost-title">What does saying no cost a host?</h2>
+    <p class="intro">A host who turns a guest away only loses money if nobody else books those nights. So the cost depends on two things: how much the listing earns, and how likely it is that another guest fills the gap. Move the sliders to see how much a rejection costs.</p>
+
+    <div class="card calc">
+      <div class="controls">
+        <div class="control">
+          <label class="control-head" for="price">
+            <span>Price of the stay</span>
+            <output id="price-out">$164</output>
+          </label>
+          <input type="range" id="price" min="40" max="500" step="1" value="164">
+          <span class="hint">Listing price + cleaning fee. The typical (median) listing in the study: $164.</span>
+        </div>
+
+        <div class="control">
+          <label class="control-head" for="fill">
+            <span>Chance another guest books it</span>
+            <output id="fill-out">60%</output>
+          </label>
+          <input type="range" id="fill" min="0" max="100" step="1" value="60">
+          <span class="hint">Or pick one of the two estimates from the data:</span>
+          <span class="presets" role="group" aria-label="Estimates from the data">
+            <button type="button" data-fill="60" class="active">60% · ignore listings that left Airbnb</button>
+            <button type="button" data-fill="38">38% · count them as empty</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <p class="outcome-label">Expected revenue lost per rejected guest</p>
+        <p class="outcome-num" id="cost-out">$64</p>
+
+        <div class="compare" aria-hidden="true">
+          <div class="row">
+            <span class="row-label">Accept the guest</span>
+            <span class="track"><span class="fill accept" id="bar-accept"></span></span>
+            <span class="row-val" id="val-accept">$159</span>
+          </div>
+          <div class="row">
+            <span class="row-label">Reject the guest</span>
+            <span class="track"><span class="fill reject" id="bar-reject"></span><span class="fill gap" id="bar-gap"></span></span>
+            <span class="row-val" id="val-reject">$95</span>
+          </div>
+        </div>
+        <ul class="legend bar-legend">
+          <li><span class="sw kept"></span>Revenue the host can expect</li>
+          <li><span class="sw lost"></span>Revenue lost by saying no</li>
+        </ul>
+        <p class="note">Revenue after Airbnb's 3% host fee. This is lost revenue, not lost profit: cleaning, wear and tear and the host's time are not counted.</p>
+      </div>
+
+      <div class="formula">
+        <p class="formula-eq">Lost revenue = (1 − chance another guest books it) × (price − 3% Airbnb fee)</p>
+        <p>Example with the paper's numbers: (1 − 0.594) × ($163 − 0.03 × $163) ≈ $64, or ≈ $98 if listings that left Airbnb count as empty (0.379). Edelman, Luca &amp; Svirsky (2017), Section III.F.</p>
+      </div>
+    </div>
+
+    <p class="takeaway">Even when another guest is likely to come along, a typical host gives up about $64 by saying no.</p>
+
+    <div class="card after">
+      <h3>What happened after hosts said no</h3>
+      <p class="intro small">The researchers checked each listing again after their request was turned down or ignored (3,594 listings).</p>
+      <div class="stack" role="img" aria-label="38% booked by someone else, 25% still empty, 37% removed from Airbnb">
+        <span class="seg filled" style="width:38%">38%</span>
+        <span class="seg empty" style="width:25.3%">25%</span>
+        <span class="seg gone" style="width:36.7%">37%</span>
+      </div>
+      <ul class="legend">
+        <li><span class="sw filled"></span>Booked by someone else</li>
+        <li><span class="sw empty"></span>Still empty</li>
+        <li><span class="sw gone"></span>Removed from Airbnb (unclear)</li>
+      </ul>
+    </div>
   </section>
 
 </main>
+<script src="calculator.js"></script>
 </body>
 </html>
