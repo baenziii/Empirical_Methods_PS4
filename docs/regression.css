@@ -1,0 +1,50 @@
+/* "Chance of getting accepted by an Airbnb host" module. Colours come from style.css. */
+
+/* Dot chart (SVG) */
+.reg-curve { display: block; width: 100%; margin-top: 8px; }
+.reg-curve .grid { stroke: var(--line); stroke-width: 1; }
+.reg-curve .tick { fill: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; }
+.reg-curve .xlab { fill: var(--text); font-size: 12px; }
+.reg-curve .val { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 500; }
+.reg-curve .dot.white { fill: var(--white-names); }
+.reg-curve .dot.black { fill: var(--black-names); }
+.reg-curve .val.white { fill: var(--white-names); }
+.reg-curve .val.black { fill: var(--black-names); }
+.reg-curve .ci { stroke-width: 2; }
+.reg-curve .ci.white { stroke: var(--white-names); }
+.reg-curve .ci.black { stroke: var(--black-names); }
+
+/* Legend under the chart, then the toggles */
+.reg-legend { margin-top: 8px; font-size: 0.82rem; }
+.card .reg-toggles-label { margin-top: 28px !important; }
+.reg-sw-white { background: var(--white-names); border-radius: 50%; }
+.reg-sw-black { background: var(--black-names); border-radius: 50%; }
+.reg-sw-ci { width: 10px; height: 12px; background: transparent; border-top: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text);
+             background-image: linear-gradient(var(--text), var(--text)); background-size: 1.5px 100%; background-repeat: no-repeat; background-position: center; }
+
+/* Test results under the numbers in the table */
+.reg-t { display: block; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+/* The table scrolls sideways on narrow screens instead of widening the page */
+.reg-table-wrap { overflow-x: auto; }
+
+/* The table's column notes */
+.reg-colnote { display: block; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+
+/* The three model buttons under the table. Same look as style.css's .presets buttons,
+   but their own class: calculator.js treats every ".presets button" as one of its own. */
+.reg-models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.reg-models button {
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+.reg-models button:hover { border-color: var(--muted); }
+.reg-models button.active { background: var(--white-names); border-color: var(--white-names); color: var(--surface); }
+@media (max-width: 560px) { .reg-models { grid-template-columns: 1fr; } }

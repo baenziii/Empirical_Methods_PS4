@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="regression.css?v=1">
 </head>
 <body>
 
@@ -17,6 +18,7 @@
     <a class="brand" href="#top">Airbnb &amp; names</a>
     <div class="links">
       <a href="#summary">Summary</a>
+      <a href="#regression">Statistics</a>
       <a href="#cost">Lost revenue</a>
     </div>
   </div>
@@ -70,9 +72,68 @@
     <p class="source">Edelman, B., Luca, M. &amp; Svirsky, D. (2017). “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” <em>American Economic Journal: Applied Economics</em> 9(2): 1–22. <a href="https://doi.org/10.1257/app.20160213">doi.org/10.1257/app.20160213</a>. Acceptance rates from our replication with the authors' data (6,235 requests), matching Table 2 of the paper.</p>
   </section>
 
-  <!-- ===== 02 · Cost-of-discrimination calculator ===== -->
+  <!-- ===== 02 · Regression: chance of getting accepted ===== -->
+  <section class="section" id="regression" aria-labelledby="reg-title">
+    <p class="kicker">02 · Statistics</p>
+    <h2 class="section-title" id="reg-title">Chance of getting accepted by an Airbnb host</h2>
+
+    <div class="card reg">
+
+      <!-- 1. The chart: OLS, logit and probit side by side, drawn by the JavaScript (SVG) -->
+      <svg class="reg-curve" id="reg-curve" role="img" aria-label="Chance of a yes by guest name for OLS, logit and probit"></svg>
+      <ul class="legend reg-legend">
+        <li><span class="sw reg-sw-white"></span>White-sounding names</li>
+        <li><span class="sw reg-sw-black"></span>African American–sounding names</li>
+        <li><span class="sw reg-sw-ci"></span>95% range</li>
+      </ul>
+
+      <!-- 2. The toggles: one checkbox per control; data-control = the R variable name -->
+      <p class="outcome-label reg-toggles-label">Take into account</p>
+      <div class="reg-controls" id="reg-controls">
+        <label><input type="checkbox" data-control="guest_female"> Guest is a woman</label>
+        <label><input type="checkbox" data-control="host_race_black"> Host is African American</label>
+        <label><input type="checkbox" data-control="host_gender_M"> Host is a man</label>
+        <label><input type="checkbox" data-control="multiple_listings_new"> Host has more than one listing</label>
+        <label><input type="checkbox" data-control="shared_property"> Guest would share the home</label>
+        <label><input type="checkbox" data-control="ten_reviews"> Listing has 10+ reviews</label>
+        <label><input type="checkbox" data-control="log_price"> Price of the listing</label>
+      </div>
+      <div class="reg-presets" id="reg-presets">
+        <button type="button" data-preset="none">None</button>
+        <button type="button" data-preset="paper">The paper's choice</button>
+        <button type="button" data-preset="all">All</button>
+      </div>
+    </div>
+
+    <!-- 3. The table: the paper's Table 2, columns (1) to (3). The header is written here,
+         the rows are added by the JavaScript; the buttons below switch the model. -->
+    <div class="card">
+      <div class="reg-table-wrap">
+      <table class="reg-table" id="reg-table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">(1)<span class="reg-colnote">no controls</span></th>
+            <th scope="col">(2)<span class="reg-colnote">+ host's race and gender</span></th>
+            <th scope="col">(3)<span class="reg-colnote">+ details of the listing</span></th>
+          </tr>
+        </thead>
+        <tbody id="reg-table-body"></tbody>
+      </table>
+      </div>
+
+      <p class="outcome-label reg-toggles-label">Model</p>
+      <div class="reg-models" id="reg-table-models" role="group" aria-label="Model">
+        <button type="button" data-model="ols" class="active">OLS (the paper)</button>
+        <button type="button" data-model="logit">Logit</button>
+        <button type="button" data-model="probit">Probit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 · Cost-of-discrimination calculator ===== -->
   <section class="section" id="cost" aria-labelledby="cost-title">
-    <p class="kicker">02 · Lost revenue</p>
+    <p class="kicker">03 · Lost revenue</p>
     <h2 class="section-title" id="cost-title">What does saying no cost a host?</h2>
     <p class="intro">A host who turns a guest away only loses money if nobody else books those nights. So the cost depends on two things: how much the listing earns, and how likely it is that another guest fills the gap. Move the sliders to see how much a rejection costs.</p>
 
@@ -154,5 +215,7 @@
 
 </main>
 <script src="calculator.js?v=4"></script>
+<script src="regression-data.js?v=1"></script>
+<script src="regression.js?v=1"></script>
 </body>
 </html>
