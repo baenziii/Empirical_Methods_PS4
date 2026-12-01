@@ -1,0 +1,65 @@
+/* "Name vs. name" section. Colours come from style.css. */
+
+/* The title: two drop-down menus with "vs." in between, centred above the bar */
+.card .names-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 1.3rem;
+  margin: 0 0 20px;
+}
+.names-title .vs { font-weight: 400; color: var(--muted); }
+.name-pick {
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;                          /* as big as the title */
+  color: var(--white-names);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed currentColor; /* shows that you can click it */
+  border-radius: 0;
+  padding: 0 4px;
+  text-align: center;                   /* the name sits in the middle of its menu */
+  text-align-last: center;
+  cursor: pointer;
+}
+.name-pick[data-race="black"] { color: var(--black-names); }
+.name-pick option, .name-pick optgroup { color: var(--text); background: var(--surface); font-size: 1rem; }
+.name-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* The bar: always full, split between the two names */
+.duel { position: relative; display: flex; gap: 3px; height: 44px; }
+.duel-side {
+  --c: var(--white-names);
+  flex: 1 1 0;                       /* names.js sets flex-grow = the name's chance of a yes */
+  display: flex;
+  align-items: center;
+  background: var(--c);
+  transition: flex-grow 0.3s ease;
+}
+.duel-side[data-race="black"] { --c: var(--black-names); }
+.duel-right { justify-content: flex-end; }
+.duel-val {
+  padding: 0 12px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--surface);             /* light text on the coloured bar */
+}
+/* the middle line, in front of the bar: who is past halfway?
+   Amber, so it differs from both name colours; a thin outline keeps it visible on any colour */
+.duel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  bottom: -10px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #e8a33d;
+  box-shadow: 0 0 0 3px var(--surface);   /* the gap around the line */
+  z-index: 1;
+  pointer-events: none;
+}
