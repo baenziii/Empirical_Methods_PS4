@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="regression.css?v=1">
+  <link rel="stylesheet" href="names.css?v=5">
 </head>
 <body>
 
@@ -20,6 +21,7 @@
       <a href="#summary">Summary</a>
       <a href="#regression">Statistics</a>
       <a href="#cost">Lost revenue</a>
+      <a href="#names">Names</a>
     </div>
   </div>
 </nav>
@@ -213,9 +215,30 @@
     </div>
   </section>
 
+  <!-- ===== 04 · Name vs. name ===== -->
+  <section class="section" id="names" aria-labelledby="names-title">
+    <p class="kicker">04 · Name vs. name</p>
+    <div class="card names-card">
+      <!-- the title is the two drop-down menus; names.js fills them with the 20 names -->
+      <h3 class="names-title" id="names-title">
+        <select class="name-pick" id="name-a" aria-label="First name"></select>
+        <span class="vs">vs.</span>
+        <select class="name-pick" id="name-b" aria-label="Second name"></select>
+      </h3>
+
+      <!-- the bar: always full; names.js sets how it is split between the two names, and the % -->
+      <div class="duel" aria-live="polite">
+        <div class="duel-side duel-left" id="duel-a"><span class="duel-val" id="duel-val-a"></span></div>
+        <div class="duel-side duel-right" id="duel-b"><span class="duel-val" id="duel-val-b"></span></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 <script src="calculator.js?v=4"></script>
 <script src="regression-data.js?v=1"></script>
 <script src="regression.js?v=1"></script>
+<script src="names-data.js?v=1"></script>
+<script src="names.js?v=2"></script>
 </body>
 </html>
