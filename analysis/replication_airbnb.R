@@ -31,12 +31,13 @@ library(marginaleffects)  # average marginal effects (logit / probit)
 #   PS3&4/
 #   |-- PS3&4.Rproj
 #   |-- README.md
-#   |-- replication_airbnb.R          <- this script
-#   |-- replication_data/             <- raw data from the authors (never modified)
+#   |-- analysis/
+#   |     replication_airbnb.R        <- this script
+#   |     output/                     <- all tables and figures (created by this script)
+#   |-- replication_data/             <- raw data from the authors (never modified, not on GitHub)
 #   |     main_data.csv, hosts.dta, name_survey_results.xlsx
-#   |-- output/                       <- all tables and figures (created by this script)
 data_dir   <- "replication_data"
-output_dir <- "output"
+output_dir <- file.path("analysis", "output")
 dir.create(output_dir, showWarnings = FALSE)
 
 
