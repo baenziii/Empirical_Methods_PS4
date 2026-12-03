@@ -1,8 +1,10 @@
 // "Chance of getting accepted by an Airbnb host" section.
 // regression-data.js (written by website_regressions.R) must be loaded first:
 // it puts all results into window.REGRESSION_DATA:
-//   DATA.chart[key][model] = the chart's numbers for one combination of controls (384 in all)
-//   DATA.table[column][model] = the paper's Table 2, columns "1", "2", "3"
+//   DATA.chart[city].results[key][model] = the chart's numbers for one combination of controls
+//   DATA.chart[city].n = number of requests in the chart's sample
+//   DATA.table[city][column][model] = the paper's Table 2, columns "1", "2", "3"
+//   city = "all" (5 cities), "la" (Los Angeles) or "other" (the other 4 cities)
 // This file only LOOKS UP results and redraws the chart and the table.
 (function () {
   var DATA = window.REGRESSION_DATA;
@@ -73,14 +75,15 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("height", H);
 
-    // y-axis from 35% to 55%: a dot shows its value by its position (not by its length,
+    // y-axis from 30% to 55%: a dot shows its value by its position (not by its length,
     // like a column), so the axis does not have to start at 0. Every estimate and every
-    // 95% range in the 384 regressions lies between 38% and 53%.
-    var Y0 = 0.35, Y1 = 0.55;
+    // 95% range, in all three city groups, lies between 34% and 54%. The axis stays the
+    // same when the city changes, so the dots can be compared.
+    var Y0 = 0.30, Y1 = 0.55;
     function y(p) { return +(m.top + (Y1 - p) / (Y1 - Y0) * h).toFixed(1); }
 
     var out = "";
-    [0.35, 0.40, 0.45, 0.50, 0.55].forEach(function (p) {     // horizontal grid + % labels
+    [0.30, 0.35, 0.40, 0.45, 0.50, 0.55].forEach(function (p) {     // horizontal grid + % labels
       out += '<line class="grid" x1="' + m.left + '" x2="' + (m.left + w) + '" y1="' + y(p) + '" y2="' + y(p) + '"/>' +
              '<text class="tick" x="' + (m.left - 8) + '" y="' + (y(p) + 4) + '" text-anchor="end">' + Math.round(p * 100) + '%</text>';
     });
@@ -114,6 +117,8 @@
   // DATA.table["2"].ols = { effects: {name: [estimate, standard error, p-value]},
   //                         tests: {controls: [...], all: [...]}, n: 6235, adj_r2: 0.009 }
   var tableModel = "ols";                    // chosen with the buttons under the table
+  var tableCity  = "all";                    // chosen with the city buttons under the table
+  var chartCity  = "all";                    // chosen with the city buttons under the chart
 
   function testCell(m, tst) {
     return Array.isArray(tst) ? testText(m, tst).replace(", p", '<span class="reg-t">p') + "</span>" : "—";
@@ -124,7 +129,7 @@
     // one table row: a label, then one cell per column made by cellFn
     function row(label, cellFn, cls) {
       return "<tr" + (cls ? ' class="' + cls + '"' : "") + '><th scope="row">' + label + "</th>" +
-             COLUMNS.map(function (c) { return "<td>" + cellFn(DATA.table[c][m]) + "</td>"; }).join("") + "</tr>";
+             COLUMNS.map(function (c) { return "<td>" + cellFn(DATA.table[tableCity][c][m]) + "</td>"; }).join("") + "</tr>";
     }
 
     var html = ["guest_black"].concat(PAPER).map(function (name) {
@@ -143,14 +148,27 @@
     modelButtons.forEach(function (b) {
       b.classList.toggle("active", b.dataset.model === m);
     });
+    tableCityButtons.forEach(function (b) {
+      b.classList.toggle("active", b.dataset.city === tableCity);
+    });
   }
 
   // ---------- 8. Listen for clicks ----------
   // The chart: checkboxes and the None / The paper's choice / All buttons
   var boxes = document.querySelectorAll("#reg-controls input");
-  function updateChart() { drawDots(DATA.chart[chartKey()]); }
+  function updateChart() {
+    drawDots(DATA.chart[chartCity].results[chartKey()]);
+    $("reg-chart-n").textContent = DATA.chart[chartCity].n.toLocaleString("en-US");
+    chartCityButtons.forEach(function (b) {
+      b.classList.toggle("active", b.dataset.city === chartCity);
+    });
+  }
 
   boxes.forEach(function (box) { box.addEventListener("change", updateChart); });
+  var chartCityButtons = document.querySelectorAll("#reg-chart-cities button");
+  chartCityButtons.forEach(function (b) {
+    b.addEventListener("click", function () { chartCity = b.dataset.city; updateChart(); });
+  });
   document.querySelectorAll("#reg-presets button").forEach(function (b) {
     b.addEventListener("click", function () {
       var preset = b.dataset.preset;           // "none", "paper" or "all"
@@ -167,6 +185,10 @@
   var modelButtons = document.querySelectorAll("#reg-table-models button");
   modelButtons.forEach(function (b) {
     b.addEventListener("click", function () { tableModel = b.dataset.model; drawTable(); });
+  });
+  var tableCityButtons = document.querySelectorAll("#reg-table-cities button");
+  tableCityButtons.forEach(function (b) {
+    b.addEventListener("click", function () { tableCity = b.dataset.city; drawTable(); });
   });
 
   updateChart();                                    // first drawing when the page loads

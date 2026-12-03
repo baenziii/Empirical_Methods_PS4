@@ -48,3 +48,28 @@
 .reg-models button:hover { border-color: var(--muted); }
 .reg-models button.active { background: var(--white-names); border-color: var(--white-names); color: var(--surface); }
 @media (max-width: 560px) { .reg-models { grid-template-columns: 1fr; } }
+
+/* City buttons (chart and table): same look as the model buttons; the third label is long */
+.reg-cities button { line-height: 1.35; }
+.card .reg-city-note { margin-top: 10px; }
+
+/* "Does the gap show up in every city?" chart (cities.js) */
+.cities-card { margin-top: 24px; }
+.city-chart { display: block; width: 100%; margin: 8px 0 4px; }
+.city-chart .grid { stroke: var(--line); stroke-width: 1; }
+.city-chart .zero { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.city-chart .sep  { stroke: var(--line); stroke-width: 1; }
+.city-chart .tick { fill: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; }
+.city-chart .axis-note { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.city-chart .name { fill: var(--text); font-size: 14px; font-weight: 500; }
+.city-chart .row-all .name { font-weight: 600; }
+.city-chart .n    { fill: var(--muted); font-size: 11.5px; }
+.city-chart .ci   { stroke: var(--black-names); stroke-width: 2; }
+.city-chart .dot  { fill: var(--black-names); }
+.city-chart .row-all .ci  { stroke: var(--white-names); }
+.city-chart .row-all .dot { fill: var(--white-names); }
+.city-chart .val  { fill: var(--text); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 500; }
+.city-chart .hit  { fill: transparent; }
+.city-chart g:hover .hit { fill: var(--field); }
+.city-sw-ci { width: 14px; height: 10px; background: linear-gradient(var(--black-names), var(--black-names)) center / 100% 2px no-repeat;
+              border-left: 2px solid var(--black-names); border-right: 2px solid var(--black-names); }

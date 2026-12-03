@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/regression.css?v=1">
+  <link rel="stylesheet" href="css/regression.css?v=3">
   <link rel="stylesheet" href="css/names.css?v=5">
 </head>
 <body>
@@ -105,6 +105,15 @@
         <button type="button" data-preset="paper">The paper's choice</button>
         <button type="button" data-preset="all">All</button>
       </div>
+
+      <!-- 3. The cities: data-city = the city group in regression-data.js -->
+      <p class="outcome-label reg-toggles-label">Cities</p>
+      <div class="reg-models reg-cities" id="reg-chart-cities" role="group" aria-label="Cities in the chart">
+        <button type="button" data-city="all" class="active">All 5 cities</button>
+        <button type="button" data-city="la">Los Angeles</button>
+        <button type="button" data-city="other">Baltimore, Dallas, St. Louis &amp; Washington, DC</button>
+      </div>
+      <p class="hint reg-city-note">Chart based on <span id="reg-chart-n">6,168</span> requests whose listing price is known. Los Angeles alone has 61% of all requests; its 95% ranges rest on only 20 name groups, so read them with some caution.</p>
     </div>
 
     <!-- 3. The table: the paper's Table 2, columns (1) to (3). The header is written here,
@@ -130,7 +139,27 @@
         <button type="button" data-model="logit">Logit</button>
         <button type="button" data-model="probit">Probit</button>
       </div>
+
+      <p class="outcome-label reg-toggles-label">Cities</p>
+      <div class="reg-models reg-cities" id="reg-table-cities" role="group" aria-label="Cities in the table">
+        <button type="button" data-city="all" class="active">All 5 cities</button>
+        <button type="button" data-city="la">Los Angeles</button>
+        <button type="button" data-city="other">Baltimore, Dallas, St. Louis &amp; Washington, DC</button>
+      </div>
     </div>
+
+    <!-- 4. One estimate per city, drawn by cities.js (SVG) -->
+    <div class="card cities-card">
+      <h3>Does the gap show up in every city?</h3>
+      <p class="intro small">The difference in the chance of a yes between African American– and white-sounding names, city by city, in percentage points. On a computer, hover over a city to see its acceptance rates.</p>
+      <svg class="city-chart" id="city-chart" role="img" aria-label="Gap in acceptance rates for each of the five cities, with 95% ranges"></svg>
+      <ul class="legend reg-legend">
+        <li><span class="sw reg-sw-black"></span>Gap (African American minus white names)</li>
+        <li><span class="sw city-sw-ci"></span>95% range</li>
+      </ul>
+      <p class="hint reg-city-note">Smaller cities have wider ranges: St. Louis, with 150 requests, is too small to say much on its own. Each city's range rests on only 20 name groups.</p>
+    </div>
+    <p class="takeaway">In all five cities, guests with African American–sounding names were accepted less often.</p>
   </section>
 
   <!-- ===== 03 · Cost-of-discrimination calculator ===== -->
@@ -236,8 +265,9 @@
 
 </main>
 <script src="js/calculator.js?v=4"></script>
-<script src="data/regression-data.js?v=1"></script>
-<script src="js/regression.js?v=1"></script>
+<script src="data/regression-data.js?v=3"></script>
+<script src="js/regression.js?v=2"></script>
+<script src="js/cities.js?v=2"></script>
 <script src="data/names-data.js?v=1"></script>
 <script src="js/names.js?v=2"></script>
 </body>
