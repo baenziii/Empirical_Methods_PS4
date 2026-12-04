@@ -73,3 +73,24 @@
 .city-chart g:hover .hit { fill: var(--field); }
 .city-sw-ci { width: 14px; height: 10px; background: linear-gradient(var(--black-names), var(--black-names)) center / 100% 2px no-repeat;
               border-left: 2px solid var(--black-names); border-right: 2px solid var(--black-names); }
+
+/* ---- TRIAL: Option A / Option B labels and Option B's city boxes (regression-cities.js) ---- */
+.option-tag {
+  display: inline-block;
+  margin: 32px 0 10px;
+  padding: 4px 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--white-names);
+  color: var(--surface);
+}
+.section-title + .option-tag { margin-top: 8px; }
+.rc-cities { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.rc-cities label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.rc-cities .rc-all { font-size: 0.85rem; color: var(--muted); padding-right: 14px; border-right: 1px solid var(--line); }
+.rc-warning { display: none; margin: 14px 0 0 !important; padding: 10px 14px; font-size: 0.88rem;
+              border-left: 3px solid var(--muted); background: var(--field); }
+.rc-warning.show { display: block; }
+.rc-warning.strong { border-left-color: var(--black-names); }

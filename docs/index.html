@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/regression.css?v=3">
+  <link rel="stylesheet" href="css/regression.css?v=4">
   <link rel="stylesheet" href="css/names.css?v=5">
 </head>
 <body>
@@ -79,6 +79,8 @@
     <p class="kicker">02 · Statistics</p>
     <h2 class="section-title" id="reg-title">Chance of getting accepted by an Airbnb host</h2>
 
+    <!-- TRIAL: Option A (fixed city groups) and Option B (any cities) side by side until the group decides -->
+    <p class="option-tag">Option A · three fixed city groups</p>
     <div class="card reg">
 
       <!-- 1. The chart: OLS, logit and probit side by side, drawn by the JavaScript (SVG) -->
@@ -147,6 +149,80 @@
         <button type="button" data-city="other">Baltimore, Dallas, St. Louis &amp; Washington, DC</button>
       </div>
     </div>
+
+    <!-- ===== TRIAL Option B: the same chart and table, any combination of cities (regression-cities.js) ===== -->
+    <p class="option-tag">Option B · choose any cities</p>
+    <div class="card reg">
+      <svg class="reg-curve" id="rc-curve" role="img" aria-label="Chance of a yes by guest name for OLS, logit and probit, for the chosen cities"></svg>
+      <ul class="legend reg-legend">
+        <li><span class="sw reg-sw-white"></span>White-sounding names</li>
+        <li><span class="sw reg-sw-black"></span>African American–sounding names</li>
+        <li><span class="sw reg-sw-ci"></span>95% range</li>
+      </ul>
+
+      <p class="outcome-label reg-toggles-label">Take into account</p>
+      <div class="reg-controls" id="rc-controls">
+        <label><input type="checkbox" data-control="guest_female"> Guest is a woman</label>
+        <label><input type="checkbox" data-control="host_race_black"> Host is African American</label>
+        <label><input type="checkbox" data-control="host_gender_M"> Host is a man</label>
+        <label><input type="checkbox" data-control="multiple_listings_new"> Host has more than one listing</label>
+        <label><input type="checkbox" data-control="shared_property"> Guest would share the home</label>
+        <label><input type="checkbox" data-control="ten_reviews"> Listing has 10+ reviews</label>
+        <label><input type="checkbox" data-control="log_price"> Price of the listing</label>
+      </div>
+      <div class="reg-presets" id="rc-presets">
+        <button type="button" data-preset="none">None</button>
+        <button type="button" data-preset="paper">The paper's choice</button>
+        <button type="button" data-preset="all">All</button>
+      </div>
+
+      <p class="outcome-label reg-toggles-label">Cities</p>
+      <div class="rc-cities" id="rc-chart-cities" role="group" aria-label="Cities in the chart">
+        <label class="rc-all"><input type="checkbox" data-city="all" checked> All cities</label>
+        <label><input type="checkbox" data-city="0" checked> Los Angeles</label>
+        <label><input type="checkbox" data-city="1" checked> Washington, DC</label>
+        <label><input type="checkbox" data-city="2" checked> Dallas</label>
+        <label><input type="checkbox" data-city="3" checked> Baltimore</label>
+        <label><input type="checkbox" data-city="4" checked> St. Louis</label>
+      </div>
+      <p class="rc-warning" id="rc-chart-warning" role="status"></p>
+      <p class="hint reg-city-note">Chart based on <span id="rc-chart-n">6,168</span> requests whose listing price is known.</p>
+    </div>
+
+    <div class="card">
+      <div class="reg-table-wrap">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">(1)<span class="reg-colnote">no controls</span></th>
+            <th scope="col">(2)<span class="reg-colnote">+ host's race and gender</span></th>
+            <th scope="col">(3)<span class="reg-colnote">+ details of the listing</span></th>
+          </tr>
+        </thead>
+        <tbody id="rc-table-body"></tbody>
+      </table>
+      </div>
+
+      <p class="outcome-label reg-toggles-label">Model</p>
+      <div class="reg-models" id="rc-table-models" role="group" aria-label="Model">
+        <button type="button" data-model="ols" class="active">OLS (the paper)</button>
+        <button type="button" data-model="logit">Logit</button>
+        <button type="button" data-model="probit">Probit</button>
+      </div>
+
+      <p class="outcome-label reg-toggles-label">Cities</p>
+      <div class="rc-cities" id="rc-table-cities" role="group" aria-label="Cities in the table">
+        <label class="rc-all"><input type="checkbox" data-city="all" checked> All cities</label>
+        <label><input type="checkbox" data-city="0" checked> Los Angeles</label>
+        <label><input type="checkbox" data-city="1" checked> Washington, DC</label>
+        <label><input type="checkbox" data-city="2" checked> Dallas</label>
+        <label><input type="checkbox" data-city="3" checked> Baltimore</label>
+        <label><input type="checkbox" data-city="4" checked> St. Louis</label>
+      </div>
+      <p class="rc-warning" id="rc-table-warning" role="status"></p>
+    </div>
+    <!-- ===== end of TRIAL Option B ===== -->
 
     <!-- 4. One estimate per city, drawn by cities.js (SVG) -->
     <div class="card cities-card">
@@ -268,6 +344,8 @@
 <script src="data/regression-data.js?v=3"></script>
 <script src="js/regression.js?v=2"></script>
 <script src="js/cities.js?v=2"></script>
+<script src="data/regression-cities-data.js?v=1"></script>
+<script src="js/regression-cities.js?v=2"></script>
 <script src="data/names-data.js?v=1"></script>
 <script src="js/names.js?v=2"></script>
 </body>
