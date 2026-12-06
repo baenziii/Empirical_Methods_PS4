@@ -1,0 +1,74 @@
+/* "Test yourself" section: three exam-style questions. Colours and fonts come from style.css. */
+
+/* "Question 1" at the top of each card */
+.q-meta {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px !important;
+}
+
+.card .q-setup { margin-bottom: 8px; }
+
+/* The parts (a), (b), (c), separated by thin rules */
+.q-parts { list-style: none; margin: 16px 0 0; padding: 0; }
+.q-card .q-meta + .q-parts { margin-top: 0; }
+.q-parts > li { border-top: 1px solid var(--line); padding: 18px 0; }
+.q-parts > li:last-child { padding-bottom: 0; }
+.card .q-ask { margin-bottom: 12px; }
+.q-label { font-family: "IBM Plex Mono", ui-monospace, monospace; margin-right: 6px; }
+
+/* "Show solution": a small square button; the solution opens below it */
+.q-sol summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  user-select: none;
+}
+.q-sol summary::-webkit-details-marker { display: none; }
+.q-sol summary::before { content: "+"; font-size: 0.95rem; line-height: 1; }
+.q-sol summary:hover { border-color: var(--muted); }
+.q-sol summary .hide { display: none; }
+.q-sol[open] summary { background: var(--white-names); border-color: var(--white-names); color: var(--surface); }
+.q-sol[open] summary::before { content: "−"; }
+.q-sol[open] summary .show { display: none; }
+.q-sol[open] summary .hide { display: inline; }
+
+.q-answer {
+  margin-top: 12px;
+  padding: 16px 20px;
+  background: var(--callout);
+  border-left: 3px solid var(--white-names);
+  font-size: 0.95rem;
+}
+.card .q-answer p { margin: 0 0 10px; }
+.card .q-answer p:last-child { margin-bottom: 0; }
+
+/* Formulas (KaTeX): a bit smaller than KaTeX's default size; long formulas scroll sideways
+   on narrow screens instead of breaking the layout */
+.q-card .katex { font-size: 1.05em; }
+.q-answer .katex-display { margin: 10px 0 14px; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+
+/* The small coefficient table in question 3 */
+.q-table-wrap { overflow-x: auto; margin: 0 0 16px; }
+.q-table { border-collapse: collapse; font-size: 0.9rem; width: 100%; max-width: 620px; }
+.q-table th { text-align: left; font-weight: 400; padding: 7px 24px 7px 0; border-bottom: 1px solid var(--line); }
+.q-table td {
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  white-space: nowrap;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
