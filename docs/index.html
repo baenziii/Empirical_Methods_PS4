@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="stylesheet" href="css/regression.css?v=4">
-  <link rel="stylesheet" href="css/names.css?v=5">
+  <link rel="stylesheet" href="css/names.css?v=6">
   <link rel="stylesheet" href="css/questions.css?v=1">
   <!-- KaTeX: turns the LaTeX formulas in the exam questions into maths -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -335,11 +335,22 @@
         <select class="name-pick" id="name-b" aria-label="Second name"></select>
       </h3>
 
-      <!-- the bar: always full; names.js sets how it is split between the two names, and the % -->
-      <div class="duel" aria-live="polite">
-        <div class="duel-side duel-left" id="duel-a"><span class="duel-val" id="duel-val-a"></span></div>
-        <div class="duel-side duel-right" id="duel-b"><span class="duel-val" id="duel-val-b"></span></div>
+      <!-- Two ideas for showing the two names; the team keeps one. names.js draws both. -->
+      <!-- Idea 1: one bar per name, each from 0 to 100% -->
+      <p class="option-tag">Idea 1 · two bars, each 0–100%</p>
+      <div class="ng-row" id="ng-bar-a"><span class="ng-name"></span><span class="ng-track"><span class="ng-fill"></span></span><span class="ng-val"></span></div>
+      <div class="ng-row" id="ng-bar-b"><span class="ng-name"></span><span class="ng-track"><span class="ng-fill"></span></span><span class="ng-val"></span></div>
+      <p class="ng-note" id="ng-note-1" aria-live="polite"></p>
+
+      <!-- Idea 2: tug of war; the middle means no gap, each end a gap of 25 points -->
+      <p class="option-tag">Idea 2 · tug of war showing the gap</p>
+      <div class="ng-tug-ends"><span id="ng-tug-a"></span><span id="ng-tug-b"></span></div>
+      <div class="ng-tug-track"><span class="ng-tug-fill" id="ng-tug-fill"></span></div>
+      <div class="ng-tug-scale" aria-hidden="true">
+        <span style="left:10%">20</span><span style="left:30%">10</span><span style="left:50%">0</span><span style="left:70%">10</span><span style="left:90%">20</span>
       </div>
+      <p class="ng-scale-note">Gap in percentage points</p>
+      <p class="ng-note" id="ng-note-2"></p>
     </div>
   </section>
 
@@ -475,7 +486,7 @@
 <script src="data/regression-cities-data.js?v=1"></script>
 <script src="js/regression-cities.js?v=2"></script>
 <script src="data/names-data.js?v=1"></script>
-<script src="js/names.js?v=2"></script>
+<script src="js/names.js?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.getElementById('questions'))"></script>
 </body>

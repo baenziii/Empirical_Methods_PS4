@@ -1,6 +1,6 @@
 /* "Name vs. name" section. Colours come from style.css. */
 
-/* The title: two drop-down menus with "vs." in between, centred above the bar */
+/* The title: two drop-down menus with "vs." in between, centred above the two ideas */
 .card .names-title {
   display: flex;
   flex-wrap: wrap;
@@ -29,37 +29,82 @@
 .name-pick option, .name-pick optgroup { color: var(--text); background: var(--surface); font-size: 1rem; }
 .name-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-/* The bar: always full, split between the two names */
-.duel { position: relative; display: flex; gap: 3px; height: 44px; }
-.duel-side {
-  --c: var(--white-names);
-  flex: 1 1 0;                       /* names.js sets flex-grow = the name's chance of a yes */
-  display: flex;
-  align-items: center;
-  background: var(--c);
-  transition: flex-grow 0.3s ease;
-}
-.duel-side[data-race="black"] { --c: var(--black-names); }
-.duel-right { justify-content: flex-end; }
-.duel-val {
-  padding: 0 12px;
+/* "Idea 1" and "Idea 2" labels: the team keeps one idea, then the labels go.
+   Same look as the Option A/B labels in regression.css (repeated here, so they
+   keep their look if those are removed) */
+.names-card .option-tag {
+  display: inline-block;
+  margin: 28px 0 16px;
+  padding: 4px 10px;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--surface);             /* light text on the coloured bar */
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--white-names);
+  color: var(--surface);
 }
-/* the middle line, in front of the bar: who is past halfway?
-   Amber, so it differs from both name colours; a thin outline keeps it visible on any colour */
-.duel::after {
+.names-card .names-title + .option-tag { margin-top: 4px; }
+
+/* The sentence under each idea, e.g. "Allison was accepted 7 percentage points more often than Lakisha." */
+.card .ng-note { margin: 12px 0 0; font-size: 0.95rem; }
+
+/* ---- Idea 1: one bar per name. The grey bar is all of the name's requests;
+   the coloured part is the share that was accepted ---- */
+.ng-row {
+  --c: var(--white-names);                /* the name's colour; names.js sets data-race */
+  display: grid;
+  grid-template-columns: 90px 1fr 52px;   /* name | bar | percentage */
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ng-row[data-race="black"] { --c: var(--black-names); }
+.ng-name { font-weight: 500; color: var(--c); }
+.ng-track { display: block; height: 28px; background: var(--field); }
+.ng-fill { display: block; height: 100%; background: var(--c); transition: width 0.3s ease; }
+.ng-val {
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--c);
+}
+
+/* ---- Idea 2: tug of war. The bar grows from the middle line toward the name
+   that was accepted more often; its length is the gap ---- */
+.ng-tug-ends { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 8px; }
+.ng-tug-ends [data-race="white"] { color: var(--white-names); }
+.ng-tug-ends [data-race="black"] { color: var(--black-names); }
+.ng-tug-track { position: relative; height: 28px; background: var(--field); }
+.ng-tug-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--white-names);
+  transition: left 0.3s ease, width 0.3s ease;
+}
+.ng-tug-fill[data-race="black"] { background: var(--black-names); }
+/* the middle line (no gap): amber, so it differs from both name colours;
+   the outline keeps it visible on any colour */
+.ng-tug-track::after {
   content: "";
   position: absolute;
   left: 50%;
-  top: -10px;
-  bottom: -10px;
+  top: -8px;
+  bottom: -8px;
   width: 3px;
   margin-left: -1.5px;
   background: #e8a33d;
-  box-shadow: 0 0 0 3px var(--surface);   /* the gap around the line */
-  z-index: 1;
+  box-shadow: 0 0 0 3px var(--surface);
   pointer-events: none;
 }
+/* the scale under the bar: 20, 10, 0, 10, 20 points */
+.ng-tug-scale {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.ng-tug-scale span { position: absolute; transform: translateX(-50%); }
+.card .ng-scale-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 0; }
