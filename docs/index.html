@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="stylesheet" href="css/regression.css?v=4">
   <link rel="stylesheet" href="css/names.css?v=5">
+  <link rel="stylesheet" href="css/questions.css?v=1">
+  <!-- KaTeX: turns the LaTeX formulas in the exam questions into maths -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 </head>
 <body>
 
@@ -21,7 +24,8 @@
       <a href="#summary">Summary</a>
       <a href="#regression">Statistics</a>
       <a href="#cost">Lost revenue</a>
-      <a href="#names">Names</a>
+      <a href="#names">Name game</a>
+      <a href="#questions">Questions</a>
     </div>
   </div>
 </nav>
@@ -339,6 +343,130 @@
     </div>
   </section>
 
+  <!-- ===== 05 · Test yourself: three exam-style questions =====
+       Each part has its solution in a <details> element: closed by default, opened with a click.
+       Formulas are written in LaTeX between \( \) (in the text) or \[ \] (on their own line);
+       KaTeX turns them into maths when the page loads. The look is in css/questions.css. -->
+  <section class="section" id="questions" aria-labelledby="q-title">
+    <p class="kicker">05 · Test yourself</p>
+    <h2 class="section-title" id="q-title">A few questions</h2>
+
+    <!-- Question 1 -->
+    <article class="card q-card" aria-label="Question 1">
+      <p class="q-meta">Question 1</p>
+      <p class="q-setup">Column (1) of the paper's Table 2 regresses whether the host said yes on whether the guest has an African American–sounding name. The coefficient is −0.08 (standard error 0.02) and the constant 0.49 (0.01), with 6,235 requests and an adjusted \(R^2\) of 0.006.</p>
+      <ol class="q-parts">
+        <li>
+          <p class="q-ask"><span class="q-label">(a)</span> Interpret the coefficient and the constant in words.</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>The constant is the acceptance rate for guests with white-sounding names: 49%. Guests with African American–sounding names are accepted 8 percentage points less often, so 41% of the time.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(b)</span> Is the effect statistically significant at the 5% level? Is it economically significant?</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              \[t = \frac{-0.08}{0.02} = -4\]
+              <p>Since \(|t| > 1.96\), the effect is significant at the 5% level. It is also economically significant: 8 points on a base of 49% means that guests with African American–sounding names are about 16% less likely to be accepted.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(c)</span> Is the following statement true, false, or uncertain? “With an adjusted \(R^2\) of only 0.006, the guest's race explains almost none of the hosts' decisions, so the estimated gap is unreliable.”</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>The statement as a whole is false. The first half is true; \(R^2\) measures how much of the variation in individual yes/no answers the regression explains, and hosts decide based on many other things. But whether \(\hat\beta\) is unbiased depends on A2, the assumption that the error has mean zero given the regressors, \(E(\varepsilon \mid X) = 0\). The random assignment of names guarantees A2; \(R^2\) plays no role. The precision of \(\hat\beta\) is measured by its standard error (\(t = -4\)).</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Question 2 -->
+    <article class="card q-card" aria-label="Question 2">
+      <p class="q-meta">Question 2</p>
+      <p class="q-setup">In our chart, with “All 5 cities” selected, ticking controls barely changes the gap: −8.4 points with no controls, −8.8 with the paper's controls. In Table 2 it goes from −0.08 to −0.09.</p>
+      <ol class="q-parts">
+        <li>
+          <p class="q-ask"><span class="q-label">(a)</span> Use the omitted variable bias formula to explain why. Which feature of the study's design is responsible?</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>Omitting a control \(q\) gives</p>
+              \[E(\hat\beta) = \beta + \gamma\,\hat\beta_{q \text{ on } X}\]
+              <p>where \(\gamma\) is the effect of \(q\) on getting a yes and \(\hat\beta_{q \text{ on } X}\) measures how much \(q\) differs between requests from white- and African American–sounding names. Because the names were randomly assigned, the guest's race is uncorrelated with every characteristic of the host or listing, observed or not, so \(\hat\beta_{q \text{ on } X} \approx 0\) for every \(q\): there is no bias for the controls to remove. The responsible design feature is this random assignment, which guarantees A2 for the race dummy.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(b)</span> Ticking only “Listing has 10+ reviews” moves the gap from −8.4 to −8.8. These listings received 50.3% of the requests from African American–sounding names but only 47.9% of those from white-sounding names, and they accept about 14 points more often. Sign the bias of the regression without this control. Is it consistent with the chart? Did the randomization fail?</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>\(\gamma > 0\), since hosts with 10+ reviews say yes more often, and \(\hat\beta_{q \text{ on } X} = 0.503 - 0.479 = 0.024 > 0\). The bias is therefore positive, about \(0.14 \times 0.024 \approx 0.003\): without the control, the gap is too small in absolute value. Adding the control removes this bias, which is the move in the chart (from −8.43 to −8.77). The randomization did not fail: it balances characteristics on average, not in every sample, and a difference of 2.4 points can arise by chance (\(p = 0.06\)).</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(c)</span> If the controls hardly change the estimate, why include them? Give two reasons.</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>First, precision: controls that predict a yes reduce the error variance \(\sigma^2\), and since they are uncorrelated with the guest's race (VIF \(\approx 1\)), they do so without a multicollinearity cost. Here they explain little, so the standard error barely changes. Second, a check on the design: if the randomization worked, adding controls should not move the coefficient.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Question 3 -->
+    <article class="card q-card" aria-label="Question 3">
+      <p class="q-meta">Question 3</p>
+      <ol class="q-parts">
+        <li>
+          <p class="q-ask"><span class="q-label">(a)</span> In the city chart, Baltimore's gap (−19 points) is almost three times Los Angeles's (−7). Write down one regression that tests whether the gap is the same in all five cities. Which test do you use, and with how many restrictions? In our data it gives \(F(4, 99) = 1.79\), \(p = 0.14\). What do you conclude?</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              \[\text{yes} = \beta_0 + \beta_1\,\text{guest\_black} + \sum_{c \neq \text{LA}} \delta_c\,\text{City}_c + \sum_{c \neq \text{LA}} \theta_c\,(\text{guest\_black} \times \text{City}_c) + \varepsilon\]
+              <p>Here \(\text{guest\_black}\) is 1 if the guest's name is African American–sounding (the variable's name in the authors' data), and \(\text{City}_c\) is a dummy for city \(c\). \(\beta_1\) is the gap in Los Angeles and \(\beta_1 + \theta_c\) the gap in city \(c\). The test is an \(F\)-test of \(H_0\): all four \(\theta_c = 0\), so 4 restrictions, with standard errors clustered by name × city.</p>
+              <p>Since \(p = 0.14 > 0.05\), we cannot reject that the gap is the same in all five cities. Baltimore's gap stands out (\(t = -2.6\) against Los Angeles), but it rests on only 336 requests and was picked out after looking at the chart. And since cities differ in their hosts and listings, even a real difference would not tell us why.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(b)</span> Table 5, column (5), adds a dummy for hosts with at least one review from an African American guest (29% of hosts) and its interaction with the guest's race:</p>
+          <div class="q-table-wrap">
+          <table class="q-table">
+            <tbody>
+              <tr><th scope="row">Guest is African American</th><td>−0.09 (0.02)</td></tr>
+              <tr><th scope="row">Host has 1+ reviews from an African American guest</th><td>0.10 (0.01)</td></tr>
+              <tr><th scope="row">Interaction of the two</th><td>0.06 (0.02)</td></tr>
+              <tr><th scope="row">Constant</th><td>0.46 (0.01)</td></tr>
+              <tr><th scope="row">Implied coefficient: guest is African American + interaction</th><td>−0.04 (0.03)</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="q-ask">What is the race gap for hosts without and with a past African American guest? A newspaper writes: “Hosting one Black guest makes hosts stop discriminating.” Does column (5) support this causal claim? Which assumption fails? Sign the bias on the interaction.</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>Without a past African American guest, the gap is −0.09 (\(t = -4.5\), significant). With one, it is −0.09 + 0.06 ≈ −0.03 (−0.04 in the table, due to rounding), which is not significantly different from zero (standard error 0.03). The interaction, 0.06 (0.02), is significant.</p>
+              <p>This does not support the causal claim. The guest's race is randomized, so the gap within each group of hosts is causal. Whether a host has had an African American guest is not randomized. Rather, it comes from the host's own past choices: less prejudiced hosts are more likely to have accepted African American guests before, and they discriminate less anyway. A2 therefore fails for this variable.</p>
+              <p>As for the sign, the omitted variable, the hosts' prejudice, makes the gap more negative (\(\gamma &lt; 0\)) and is negatively correlated with having had an African American guest (\(\hat\beta_{q \text{ on } X} &lt; 0\)). The bias is therefore positive, making the regression overstate how much having a previous African American guest helps.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <p class="q-ask"><span class="q-label">(c)</span> A colleague suggests the share of African American residents in the listing's census tract as an instrument for “host has had an African American guest”. List the two requirements of a valid instrument and say whether each is likely to hold.</p>
+          <details class="q-sol"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary>
+            <div class="q-answer">
+              <p>The first requirement is <i>relevance</i>, that is, the instrument \(z\) should be correlated with whether the host has had an African American guest, \(x\): \(\text{Cov}(z, x) \neq 0\). This is plausible, since more African American residents nearby likely means more African American visitors. It can be checked with the first-stage \(F\)-statistic, which should be above 10.</p>
+              <p>The second requirement is <i>exogeneity</i>. The instrument must be uncorrelated with the error term: \(\text{Cov}(z, \varepsilon) = 0\). This is doubtful, since a neighbourhood's racial makeup is likely related to the host's own race and attitudes, which affect discrimination directly.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </article>
+  </section>
+
 </main>
 <script src="js/calculator.js?v=4"></script>
 <script src="data/regression-data.js?v=3"></script>
@@ -348,5 +476,7 @@
 <script src="js/regression-cities.js?v=2"></script>
 <script src="data/names-data.js?v=1"></script>
 <script src="js/names.js?v=2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.getElementById('questions'))"></script>
 </body>
 </html>
