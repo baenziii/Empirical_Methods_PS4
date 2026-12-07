@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/regression.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/regression.css?v=5">
   <link rel="stylesheet" href="css/names.css?v=6">
   <link rel="stylesheet" href="css/questions.css?v=1">
   <!-- KaTeX: turns the LaTeX formulas in the exam questions into maths -->
@@ -78,9 +78,9 @@
     <p class="source">Edelman, B., Luca, M. &amp; Svirsky, D. (2017). “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” <em>American Economic Journal: Applied Economics</em> 9(2): 1–22. <a href="https://doi.org/10.1257/app.20160213">doi.org/10.1257/app.20160213</a>. Acceptance rates from our replication with the authors' data (6,235 requests), matching Table 2 of the paper.</p>
   </section>
 
-  <!-- ===== 02 · Regression: chance of getting accepted ===== -->
+  <!-- ===== 01 · Statistics: chance of getting accepted ===== -->
   <section class="section" id="regression" aria-labelledby="reg-title">
-    <p class="kicker">02 · Statistics</p>
+    <p class="kicker">01 · Statistics</p>
     <h2 class="section-title" id="reg-title">Chance of getting accepted by an Airbnb host</h2>
 
     <!-- TRIAL: Option A (fixed city groups) and Option B (any cities) side by side until the group decides -->
@@ -242,9 +242,9 @@
     <p class="takeaway">In all five cities, guests with African American–sounding names were accepted less often.</p>
   </section>
 
-  <!-- ===== 03 · Cost-of-discrimination calculator ===== -->
+  <!-- ===== 02 · Lost revenue: cost-of-discrimination calculator ===== -->
   <section class="section" id="cost" aria-labelledby="cost-title">
-    <p class="kicker">03 · Lost revenue</p>
+    <p class="kicker">02 · Lost revenue</p>
     <h2 class="section-title" id="cost-title">What does saying no cost a host?</h2>
     <p class="intro">A host who turns a guest away only loses money if nobody else books those nights. So the cost depends on two things: how much the listing earns, and how likely it is that another guest fills the gap. Move the sliders to see how much a rejection costs.</p>
 
@@ -324,12 +324,14 @@
     </div>
   </section>
 
-  <!-- ===== 04 · Name vs. name ===== -->
+  <!-- ===== 03 · Name game ===== -->
   <section class="section" id="names" aria-labelledby="names-title">
-    <p class="kicker">04 · Name vs. name</p>
+    <p class="kicker">03 · Name game</p>
+    <h2 class="section-title" id="names-title">Which names did hosts say yes to?</h2>
+    <p class="intro">The researchers used 20 first names: 10 that sound typically white and 10 that sound typically African American, each with about 250 to 340 requests. Pick any two names to see how often hosts accepted them.</p>
     <div class="card names-card">
-      <!-- the title is the two drop-down menus; names.js fills them with the 20 names -->
-      <h3 class="names-title" id="names-title">
+      <!-- the card title is the two drop-down menus; names.js fills them with the 20 names -->
+      <h3 class="names-title">
         <select class="name-pick" id="name-a" aria-label="First name"></select>
         <span class="vs">vs.</span>
         <select class="name-pick" id="name-b" aria-label="Second name"></select>
@@ -352,14 +354,15 @@
       <p class="ng-scale-note">Gap in percentage points</p>
       <p class="ng-note" id="ng-note-2"></p>
     </div>
+    <p class="takeaway">The gap does not come from one unusual name: the six names accepted most often all sound white, and the six accepted least often all sound African American.</p>
   </section>
 
-  <!-- ===== 05 · Test yourself: three exam-style questions =====
+  <!-- ===== 04 · Test yourself: three exam-style questions =====
        Each part has its solution in a <details> element: closed by default, opened with a click.
        Formulas are written in LaTeX between \( \) (in the text) or \[ \] (on their own line);
        KaTeX turns them into maths when the page loads. The look is in css/questions.css. -->
   <section class="section" id="questions" aria-labelledby="q-title">
-    <p class="kicker">05 · Test yourself</p>
+    <p class="kicker">04 · Test yourself</p>
     <h2 class="section-title" id="q-title">A few questions</h2>
 
     <!-- Question 1 -->
@@ -479,6 +482,15 @@
   </section>
 
 </main>
+
+<!-- ===== Footer: data credit ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p><strong>Data:</strong> Edelman, B., Luca, M. &amp; Svirsky, D. (2017). Replication data for “Racial Discrimination in the Sharing Economy: Evidence from a Field Experiment.” American Economic Association, <a href="https://www.openicpsr.org/openicpsr/project/113691/version/V1/view">openICPSR project 113691</a>. The site shows only results computed from these data, never the data themselves.</p>
+    <p>Made for the course Empirical Methods, University of Zurich, 2026. The code behind every number is in the <a href="https://github.com/baenziii/Empirical_Methods_PS4">GitHub repository</a>.</p>
+  </div>
+</footer>
+
 <script src="js/calculator.js?v=4"></script>
 <script src="data/regression-data.js?v=3"></script>
 <script src="js/regression.js?v=2"></script>

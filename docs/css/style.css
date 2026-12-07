@@ -388,3 +388,50 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(
   .brand { display: none; }
   .compare .row { grid-template-columns: 96px 1fr 48px; font-size: 0.82rem; }
 }
+
+/* ---------- Checkboxes: square Carbon-style boxes instead of the browser's own ---------- */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: var(--surface);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+input[type="checkbox"]::after {          /* the tick */
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--surface);
+  border-bottom: 2px solid var(--surface);
+  transform: translateY(-1px) rotate(-45deg);
+  visibility: hidden;
+}
+input[type="checkbox"]:checked { background: var(--white-names); border-color: var(--white-names); }
+input[type="checkbox"]:checked::after { visibility: visible; }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--white-names); outline-offset: 2px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--band);
+  color: var(--band-muted);
+  border-top: 1px solid var(--band-line);
+  font-size: 0.85rem;
+}
+.footer-inner { max-width: var(--max); margin: 0 auto; padding: 32px 16px 40px; }
+.footer-inner p { margin: 0 0 10px; }
+.footer-inner p:last-child { margin: 0; }
+.footer-inner strong { color: var(--band-text); font-weight: 500; }
+.footer-inner a { color: var(--band-text); }
+
+/* With five menu links the brand name no longer fits next to them on tablets */
+@media (max-width: 720px) {
+  .brand { display: none; }
+  .topnav .links { margin: 0 auto; }
+}

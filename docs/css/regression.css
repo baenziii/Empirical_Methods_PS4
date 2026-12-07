@@ -94,3 +94,21 @@
               border-left: 3px solid var(--muted); background: var(--field); }
 .rc-warning.show { display: block; }
 .rc-warning.strong { border-left-color: var(--black-names); }
+
+/* ---- The control checkboxes and the None / The paper's choice / All buttons ---- */
+.reg-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; }
+.reg-controls label, .rc-cities label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.95rem; line-height: 1.35; }
+.reg-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.reg-presets::before { content: "Quick choice:"; font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.reg-presets button {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+.reg-presets button:hover { border-color: var(--white-names); }
+@media (max-width: 560px) { .reg-controls { grid-template-columns: 1fr; } }
