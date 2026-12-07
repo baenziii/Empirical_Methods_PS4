@@ -112,3 +112,67 @@
 }
 .reg-presets button:hover { border-color: var(--white-names); }
 @media (max-width: 560px) { .reg-controls { grid-template-columns: 1fr; } }
+
+/* ---- The table (the paper's Table 2): labels left, numbers right, rows in groups ---- */
+.card .reg-first-label { margin-top: 8px !important; }
+.reg-table-card .reg-table-wrap { margin-top: 28px; }
+.reg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.reg-table th, .reg-table td { padding: 9px 10px; vertical-align: baseline; }
+.reg-table thead th {
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  border-bottom: 2px solid var(--text);
+  vertical-align: bottom;
+}
+.reg-table thead th:first-child { text-align: left; }
+.reg-table thead th { width: 19%; }
+.reg-table thead th:first-child { width: auto; }
+.reg-table tbody th[scope="row"] { text-align: left; font-weight: 400; padding-left: 0; }
+.reg-table td { text-align: right; white-space: nowrap; }
+.reg-table tbody tr { border-bottom: 1px solid var(--line); }
+
+/* group headings: "The guest", "The host and the listing", "Tests", "Sample" */
+.reg-table tr.reg-group { border-bottom: 0; }
+.reg-table tr.reg-group th {
+  text-align: left;
+  padding: 22px 0 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.reg-table tbody tr.reg-group:first-child th { padding-top: 12px; }
+
+/* the main result: the guest's name */
+.reg-table tr.reg-main { background: var(--field); }
+.reg-table tr.reg-main th, .reg-table tr.reg-main td { font-weight: 600; }
+.reg-table tr.reg-main th { padding-left: 10px; }
+.reg-table tr.reg-main .reg-est { color: var(--black-names); }
+
+/* a number: estimate with stars, standard error under it */
+.reg-est { display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; cursor: help; }
+.reg-star { display: inline-block; width: 3ch; text-align: left; color: var(--muted); font-weight: 400; letter-spacing: -0.05em; }
+.reg-se { display: block; margin-right: 3ch; font-size: 0.78rem; color: var(--muted); font-weight: 400;
+          font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.reg-none { color: var(--muted); margin-right: 3ch; }
+.reg-table td:not(:has(.reg-est)):not(:has(.reg-none)) { padding-right: calc(10px + 3ch); }
+.card .reg-table-note { margin: 14px 0 0; }
+
+@media (max-width: 560px) {
+  .reg-table { font-size: 0.8rem; }
+  .reg-table th, .reg-table td { padding: 8px 2px; }
+  .reg-table thead th:not(:first-child) { padding-right: calc(2px + 3ch); }
+  .reg-table .reg-colnote { display: none; }      /* the intro above says what the columns add */
+  .reg-table tbody th[scope="row"] { min-width: 96px; padding-right: 6px; }
+  .reg-table tr.reg-main th { padding-left: 6px; }
+  .reg-se { font-size: 0.72rem; }
+}
+.reg-table thead th:not(:first-child) { padding-right: calc(10px + 3ch); }

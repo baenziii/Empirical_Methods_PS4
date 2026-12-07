@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=5">
-  <link rel="stylesheet" href="css/regression.css?v=5">
+  <link rel="stylesheet" href="css/regression.css?v=7">
   <link rel="stylesheet" href="css/names.css?v=6">
   <link rel="stylesheet" href="css/questions.css?v=1">
   <!-- KaTeX: turns the LaTeX formulas in the exam questions into maths -->
@@ -81,7 +81,8 @@
   <!-- ===== 01 · Statistics: chance of getting accepted ===== -->
   <section class="section" id="regression" aria-labelledby="reg-title">
     <p class="kicker">01 · Statistics</p>
-    <h2 class="section-title" id="reg-title">Chance of getting accepted by an Airbnb host</h2>
+    <h2 class="section-title" id="reg-title">Does the name change the chance of a yes?</h2>
+    <p class="intro">Each dot shows how often hosts said yes to one group of names; the line through it is the 95% range, where the true value very likely lies. Tick the boxes to compare only similar hosts and listings, for example hosts of the same race: if the gap shrank, something other than the name would explain it. OLS, logit and probit are three standard ways of computing the same thing.</p>
 
     <!-- TRIAL: Option A (fixed city groups) and Option B (any cities) side by side until the group decides -->
     <p class="option-tag">Option A · three fixed city groups</p>
@@ -124,7 +125,22 @@
 
     <!-- 3. The table: the paper's Table 2, columns (1) to (3). The header is written here,
          the rows are added by the JavaScript; the buttons below switch the model. -->
-    <div class="card">
+    <div class="card reg-table-card">
+      <h3>How sure are we? The paper's main table</h3>
+      <p class="intro small">Each number says by how many percentage points a row changes the chance of a yes. Columns (2) and (3) take more about the host and the listing into account. The stars show how sure we can be that the effect is not zero.</p>
+      <p class="outcome-label reg-toggles-label reg-first-label">Model</p>
+      <div class="reg-models" id="reg-table-models" role="group" aria-label="Model">
+        <button type="button" data-model="ols" class="active">OLS (the paper)</button>
+        <button type="button" data-model="logit">Logit</button>
+        <button type="button" data-model="probit">Probit</button>
+      </div>
+
+      <p class="outcome-label reg-toggles-label">Cities</p>
+      <div class="reg-models reg-cities" id="reg-table-cities" role="group" aria-label="Cities in the table">
+        <button type="button" data-city="all" class="active">All 5 cities</button>
+        <button type="button" data-city="la">Los Angeles</button>
+        <button type="button" data-city="other">Baltimore, Dallas, St. Louis &amp; Washington, DC</button>
+      </div>
       <div class="reg-table-wrap">
       <table class="reg-table" id="reg-table">
         <thead>
@@ -138,21 +154,10 @@
         <tbody id="reg-table-body"></tbody>
       </table>
       </div>
-
-      <p class="outcome-label reg-toggles-label">Model</p>
-      <div class="reg-models" id="reg-table-models" role="group" aria-label="Model">
-        <button type="button" data-model="ols" class="active">OLS (the paper)</button>
-        <button type="button" data-model="logit">Logit</button>
-        <button type="button" data-model="probit">Probit</button>
-      </div>
-
-      <p class="outcome-label reg-toggles-label">Cities</p>
-      <div class="reg-models reg-cities" id="reg-table-cities" role="group" aria-label="Cities in the table">
-        <button type="button" data-city="all" class="active">All 5 cities</button>
-        <button type="button" data-city="la">Los Angeles</button>
-        <button type="button" data-city="other">Baltimore, Dallas, St. Louis &amp; Washington, DC</button>
-      </div>
+      <p class="hint reg-table-note">Standard errors in brackets, clustered by name and city. *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1. On a computer, hover over a number to see its test. Column (3) has fewer requests because 67 listings have no price.</p>
     </div>
+
+    <p class="takeaway">However much we take into account, and whichever of the three methods we use, guests with African American–sounding names are accepted 8 to 9 percentage points less often.</p>
 
     <!-- ===== TRIAL Option B: the same chart and table, any combination of cities (regression-cities.js) ===== -->
     <p class="option-tag">Option B · choose any cities</p>
@@ -193,22 +198,10 @@
       <p class="hint reg-city-note">Chart based on <span id="rc-chart-n">6,168</span> requests whose listing price is known.</p>
     </div>
 
-    <div class="card">
-      <div class="reg-table-wrap">
-      <table class="reg-table">
-        <thead>
-          <tr>
-            <th scope="col"></th>
-            <th scope="col">(1)<span class="reg-colnote">no controls</span></th>
-            <th scope="col">(2)<span class="reg-colnote">+ host's race and gender</span></th>
-            <th scope="col">(3)<span class="reg-colnote">+ details of the listing</span></th>
-          </tr>
-        </thead>
-        <tbody id="rc-table-body"></tbody>
-      </table>
-      </div>
-
-      <p class="outcome-label reg-toggles-label">Model</p>
+    <div class="card reg-table-card">
+      <h3>How sure are we? The paper's main table</h3>
+      <p class="intro small">Each number says by how many percentage points a row changes the chance of a yes. Columns (2) and (3) take more about the host and the listing into account. The stars show how sure we can be that the effect is not zero.</p>
+      <p class="outcome-label reg-toggles-label reg-first-label">Model</p>
       <div class="reg-models" id="rc-table-models" role="group" aria-label="Model">
         <button type="button" data-model="ols" class="active">OLS (the paper)</button>
         <button type="button" data-model="logit">Logit</button>
@@ -225,6 +218,20 @@
         <label><input type="checkbox" data-city="4" checked> St. Louis</label>
       </div>
       <p class="rc-warning" id="rc-table-warning" role="status"></p>
+      <div class="reg-table-wrap">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">(1)<span class="reg-colnote">no controls</span></th>
+            <th scope="col">(2)<span class="reg-colnote">+ host's race and gender</span></th>
+            <th scope="col">(3)<span class="reg-colnote">+ details of the listing</span></th>
+          </tr>
+        </thead>
+        <tbody id="rc-table-body"></tbody>
+      </table>
+      </div>
+      <p class="hint reg-table-note">Standard errors in brackets, clustered by name and city. *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1. On a computer, hover over a number to see its test. Column (3) has fewer requests because 67 listings have no price.</p>
     </div>
     <!-- ===== end of TRIAL Option B ===== -->
 
@@ -493,10 +500,10 @@
 
 <script src="js/calculator.js?v=4"></script>
 <script src="data/regression-data.js?v=3"></script>
-<script src="js/regression.js?v=2"></script>
+<script src="js/regression.js?v=3"></script>
 <script src="js/cities.js?v=2"></script>
 <script src="data/regression-cities-data.js?v=1"></script>
-<script src="js/regression-cities.js?v=2"></script>
+<script src="js/regression-cities.js?v=3"></script>
 <script src="data/names-data.js?v=1"></script>
 <script src="js/names.js?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>

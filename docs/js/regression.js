@@ -120,10 +120,6 @@
   var tableCity  = "all";                    // chosen with the city buttons under the table
   var chartCity  = "all";                    // chosen with the city buttons under the chart
 
-  function testCell(m, tst) {
-    return Array.isArray(tst) ? testText(m, tst).replace(", p", '<span class="reg-t">p') + "</span>" : "—";
-  }
-
   function drawTable() {
     var m = tableModel;
     // one table row: a label, then one cell per column made by cellFn
@@ -132,17 +128,37 @@
              COLUMNS.map(function (c) { return "<td>" + cellFn(DATA.table[tableCity][c][m]) + "</td>"; }).join("") + "</tr>";
     }
 
-    var html = ["guest_black"].concat(PAPER).map(function (name) {
-      return row(LABELS[name], function (r) {
-        var e = r.effects[name];               // undefined if this column does not have this control
-        return e ? points(e[0]) + " (" + (e[1] * 100).toFixed(1) + ")" +
-                   '<span class="reg-t">' + tText(m, e) + "</span>" : "—";
-      });
-    }).join("");
-    html += row("Test: the controls are zero",         function (r) { return testCell(m, r.tests.controls); }, "reg-test");
-    html += row("Test: the whole regression is zero", function (r) { return testCell(m, r.tests.all); },      "reg-test");
-    html += row("Requests", function (r) { return r.n.toLocaleString("en-US"); }, "reg-n");
-    if (m === "ols") html += row("Adjusted R²", function (r) { return r.adj_r2.toFixed(3); }, "reg-n");
+    // Rows in four groups; the guest's row is the main result. Each number: the effect in
+    // percentage points with stars for significance; its t-test shows on hover (title).
+    function stars(p) { return p < 0.01 ? "***" : p < 0.05 ? "**" : p < 0.1 ? "*" : ""; }
+    function attr(s)  { return s.replace(/</g, "&lt;"); }
+    function group(label) { return '<tr class="reg-group"><th scope="rowgroup" colspan="4">' + label + "</th></tr>"; }
+    function none() { return '<span class="reg-none">—</span>'; }
+    function effectCell(r, name) {
+      var e = r.effects[name];                 // undefined if this column does not have this control
+      if (!e) return none();
+      return '<span class="reg-est" title="' + attr(tText(m, e)) + '">' + points(e[0]) +
+             '<span class="reg-star">' + stars(e[2]) + "</span></span>" +
+             '<span class="reg-se">(' + (e[1] * 100).toFixed(1) + ")</span>";
+    }
+    function testCell(tst) {
+      if (!Array.isArray(tst)) return none();
+      return '<span class="reg-est" title="' + attr(testText(m, tst)) + '">' + num(tst[0], 1) +
+             '<span class="reg-star">' + stars(tst[3]) + "</span></span>";
+    }
+    var test = m === "ols" ? "F-test" : "χ²-test";
+    var html = group("The guest") +
+               row(LABELS.guest_black, function (r) { return effectCell(r, "guest_black"); }, "reg-main") +
+               group("The host and the listing") +
+               PAPER.map(function (name) {
+                 return row(LABELS[name], function (r) { return effectCell(r, name); });
+               }).join("") +
+               group("Tests") +
+               row("Do the host and listing rows matter, taken together? (" + test + ")", function (r) { return testCell(r.tests.controls); }) +
+               row("Does anything in the column matter? (" + test + ")",              function (r) { return testCell(r.tests.all); }) +
+               group("Sample") +
+               row("Requests", function (r) { return r.n.toLocaleString("en-US"); });
+    if (m === "ols") html += row("Adjusted R² (share of the answers explained)", function (r) { return r.adj_r2.toFixed(3); });
     $("reg-table-body").innerHTML = html;
 
     modelButtons.forEach(function (b) {
