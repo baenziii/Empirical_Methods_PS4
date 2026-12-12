@@ -1,6 +1,6 @@
 /* "Name vs. name" section. Colours come from style.css. */
 
-/* The title: two drop-down menus with "vs." in between, centred above the two ideas */
+/* The title: two drop-down menus with "vs." in between, centred above the bars */
 .card .names-title {
   display: flex;
   flex-wrap: wrap;
@@ -29,26 +29,10 @@
 .name-pick option, .name-pick optgroup { color: var(--text); background: var(--surface); font-size: 1rem; }
 .name-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-/* "Idea 1" and "Idea 2" labels: the team keeps one idea, then the labels go.
-   Same look as the Option A/B labels in regression.css (repeated here, so they
-   keep their look if those are removed) */
-.names-card .option-tag {
-  display: inline-block;
-  margin: 28px 0 16px;
-  padding: 4px 10px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: var(--white-names);
-  color: var(--surface);
-}
-.names-card .names-title + .option-tag { margin-top: 4px; }
-
-/* The sentence under each idea, e.g. "Allison was accepted 7 percentage points more often than Lakisha." */
+/* The sentence under the bars, e.g. "Allison was accepted 7 percentage points more often than Lakisha." */
 .card .ng-note { margin: 12px 0 0; font-size: 0.95rem; }
 
-/* ---- Idea 1: one bar per name. The grey bar is all of the name's requests;
+/* ---- One bar per name. The grey bar is all of the name's requests;
    the coloured part is the share that was accepted ---- */
 .ng-row {
   --c: var(--white-names);                /* the name's colour; names.js sets data-race */
@@ -68,43 +52,3 @@
   font-weight: 600;
   color: var(--c);
 }
-
-/* ---- Idea 2: tug of war. The bar grows from the middle line toward the name
-   that was accepted more often; its length is the gap ---- */
-.ng-tug-ends { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 8px; }
-.ng-tug-ends [data-race="white"] { color: var(--white-names); }
-.ng-tug-ends [data-race="black"] { color: var(--black-names); }
-.ng-tug-track { position: relative; height: 28px; background: var(--field); }
-.ng-tug-fill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--white-names);
-  transition: left 0.3s ease, width 0.3s ease;
-}
-.ng-tug-fill[data-race="black"] { background: var(--black-names); }
-/* the middle line (no gap): amber, so it differs from both name colours;
-   the outline keeps it visible on any colour */
-.ng-tug-track::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -8px;
-  bottom: -8px;
-  width: 3px;
-  margin-left: -1.5px;
-  background: #e8a33d;
-  box-shadow: 0 0 0 3px var(--surface);
-  pointer-events: none;
-}
-/* the scale under the bar: 20, 10, 0, 10, 20 points */
-.ng-tug-scale {
-  position: relative;
-  height: 18px;
-  margin-top: 6px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-.ng-tug-scale span { position: absolute; transform: translateX(-50%); }
-.card .ng-scale-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 0; }
