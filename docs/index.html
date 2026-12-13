@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="stylesheet" href="css/regression.css?v=8">
-  <link rel="stylesheet" href="css/names.css?v=7">
+  <link rel="stylesheet" href="css/names.css?v=8">
   <link rel="stylesheet" href="css/questions.css?v=1">
   <!-- KaTeX: turns the LaTeX formulas in the exam questions into maths -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -263,9 +263,9 @@
     <div class="card names-card">
       <!-- the card title is the two drop-down menus; names.js fills them with the 20 names -->
       <h3 class="names-title">
-        <select class="name-pick" id="name-a" aria-label="First name"></select>
+        <span class="pick-wrap"><select class="name-pick" id="name-a" aria-label="First name"></select></span>
         <span class="vs">vs.</span>
-        <select class="name-pick" id="name-b" aria-label="Second name"></select>
+        <span class="pick-wrap"><select class="name-pick" id="name-b" aria-label="Second name"></select></span>
       </h3>
 
       <!-- one bar per name, each from 0 to 100% -->

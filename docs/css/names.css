@@ -26,6 +26,24 @@
   cursor: pointer;
 }
 .name-pick[data-race="black"] { color: var(--black-names); }
+
+/* A small down-arrow after each name, so it is clear the name is a menu.
+   It sits inside the menu's right padding, so clicking it opens the menu too. */
+.pick-wrap { position: relative; display: inline-block; color: var(--white-names); }
+.pick-wrap:has(.name-pick[data-race="black"]) { color: var(--black-names); }
+.pick-wrap .name-pick { padding-right: 28px; }
+.pick-wrap::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;                   /* clicks go through to the menu */
+}
 .name-pick option, .name-pick optgroup { color: var(--text); background: var(--surface); font-size: 1rem; }
 .name-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
