@@ -1,4 +1,4 @@
-# Would Lakisha get the room? Discrimination on Airbnb
+# Airbnb & Names: Racial Discrimination in the Sharing Economy
 
 An interactive website about Edelman, Luca & Svirsky (2017), "Racial Discrimination in the Sharing
 Economy: Evidence from a Field Experiment", *American Economic Journal: Applied Economics* 9(2): 1–22.
@@ -15,9 +15,10 @@ its results.
 | Section | What it shows |
 |---|---|
 | Summary | The research question, the experiment and the main takeaways in plain language |
-| Statistics | Acceptance rates by guest name (OLS, logit, probit) with switchable controls, and the paper's Table 2 |
-| Lost revenue | Calculator: how much revenue a host gives up by rejecting a guest |
-| Name vs. name | Pick two guest names and compare their acceptance rates |
+| 01 · Statistics | Acceptance rates by guest name (OLS, logit, probit) with switchable controls and a city filter; the paper's Table 2 with model and city buttons; the gap in each of the five cities |
+| 02 · Lost revenue | Calculator: how much revenue a host gives up by rejecting a guest, and what happened to the listings afterwards |
+| 03 · Name game | Pick two of the 20 guest names and compare their acceptance rates |
+| 04 · Test yourself | Three exam-style questions with solutions to open |
 
 ## Folder structure
 
@@ -27,7 +28,7 @@ its results.
 ├── PS3&4.Rproj                   RStudio project (sets the working directory to this folder)
 ├── analysis/                     R code
 │   ├── replication_airbnb.R      PS3 replication: data cleaning, Table 2, extensions
-│   ├── website_regressions.R     → docs/data/regression-data.js
+│   ├── website_regressions.R     → docs/data/regression-data.js (chart, table, city chart)
 │   └── website_names.R           → docs/data/names-data.js
 ├── docs/                         the website (GitHub Pages serves this folder)
 │   ├── index.html
